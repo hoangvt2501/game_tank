@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tank Battle Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/css/style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-hud glass">
+      <section class="stat-block left">
+        <div class="line"><span>HP</span><strong id="hp">100</strong></div>
+        <div class="bar hp"><div id="hpBar"></div></div>
+        <div class="line"><span>SPD</span><strong id="speed">2.60</strong></div>
+        <div class="line"><span>DMG</span><strong id="damage">1.0</strong></div>
+      </section>
+
+      <section class="stat-block center">
+        <div class="line spread">
+          <span>Score <strong id="score">0</strong></span>
+          <span>High <strong id="highScore">0</strong></span>
+          <span>Kills <strong id="kills">0</strong></span>
+        </div>
+        <div class="line spread">
+          <span>Time <strong id="liveTime">00:00</strong></span>
+          <span>Tank <strong id="tankLevel">Lv1</strong></span>
+          <label>Level
+            <select id="level">
+              <option value="1">1 - De</option>
+              <option value="2" selected>2 - Vua</option>
+              <option value="3">3 - Kho</option>
+            </select>
+          </label>
+        </div>
+        <div class="bar threat"><div id="threatBar"></div></div>
+      </section>
+
+      <section class="stat-block right">
+        <button id="pauseBtn" class="ui-btn">Pause</button>
+        <div class="keyline">Missile: <strong id="missileKeyView">F</strong></div>
+        <div class="keyline">Shield: <strong id="shieldKeyView">G</strong></div>
+      </section>
+    </header>
+
+    <section class="arena glass">
+      <div id="game"></div>
+      <div class="feed" id="state"></div>
+    </section>
+
+    <footer class="bottom-hud">
+      <button id="openSettingsBtn" class="icon-btn settings">
+        <img src="public/assets/kenney_board-game-icons/PNG/Double (128px)/arrow_rotate.png" alt="Settings" />
+      </button>
+      <button id="fireMissileBtn" class="icon-btn missile">
+        <img src="public/assets/tank-pack/PNG/Default size/specialBarrel7_outline.png" alt="Missile" />
+        <span id="missileCount" class="badge">0</span>
+      </button>
+      <button id="shieldBtn" class="icon-btn shield">
+        <img src="public/assets/kenney_board-game-icons/PNG/Double (128px)/shield.png" alt="Shield" />
+        <span id="shieldCd" class="badge">G</span>
+      </button>
+    </footer>
+
+    <p class="hint">Move: WASD/Arrows | Shoot: Space | Pause: P | Restart: R</p>
+  </main>
+
+  <div id="settingsModal" class="modal" aria-hidden="true">
+    <div class="card">
+      <h2>Settings</h2>
+      <p>Chon o va bam phim ban muon</p>
+      <label>Missile key<input id="missileKeyInput" type="text" readonly value="F" /></label>
+      <button id="missileMouseBtn" class="ui-btn" type="button">Use Mouse Left</button>
+      <label>Shield key<input id="shieldKeyInput" type="text" readonly value="G" /></label>
+      <div class="actions">
+        <button id="saveSettingsBtn" class="ui-btn">Save</button>
+        <button id="closeSettingsBtn" class="ui-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="restartModal" class="modal" aria-hidden="true">
+    <div class="card">
+      <h2>Restart Game?</h2>
+      <p>Ban co chac chan muon restart khong?</p>
+      <div class="actions">
+        <button id="confirmRestartBtn" class="ui-btn">Yes, Restart</button>
+        <button id="cancelRestartBtn" class="ui-btn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameOverModal" class="modal" aria-hidden="true">
+    <div class="card gameover-card">
+      <h2>BATTLE REPORT</h2>
+      <div class="report-grid">
+        <div class="report-row"><span>Score</span><strong id="gameOverScore">0</strong></div>
+        <div class="report-row"><span>Time</span><strong id="gameOverTime">00:00</strong></div>
+        <div class="report-row"><span>Tank</span><strong id="gameOverTankLevel">Lv1</strong></div>
+        <div class="report-row"><span>High Score</span><strong id="gameOverHighScore">0</strong></div>
+      </div>
+      <div class="actions">
+        <button id="restartFromGameOverBtn" class="ui-btn">Play Again</button>
+        <button id="closeGameOverBtn" class="ui-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/js/game.js"></script>
+</body>
+</html>
