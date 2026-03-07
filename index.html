@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -13,7 +13,7 @@
   <main class="app-shell">
     <header class="top-hud glass">
       <section class="stat-block left">
-        <div class="line"><span>HP</span><strong id="hp">100</strong></div>
+        <div class="line"><span>HP</span><strong id="hp">100/100</strong></div>
         <div class="bar hp"><div id="hpBar"></div></div>
         <div class="line"><span>SPD</span><strong id="speed">2.60</strong></div>
         <div class="line"><span>DMG</span><strong id="damage">1.0</strong></div>
@@ -28,6 +28,7 @@
         <div class="line spread">
           <span>Time <strong id="liveTime">00:00</strong></span>
           <span>Tank <strong id="tankLevel">Lv1</strong></span>
+          <span>Wave <strong id="wave">1</strong></span>
           <label>Level
             <select id="level">
               <option value="1">1 - De</option>
@@ -41,6 +42,7 @@
 
       <section class="stat-block right">
         <button id="pauseBtn" class="ui-btn">Pause</button>
+        <div class="keyline">Phase: <strong id="waveState">Prepare</strong></div>
         <div class="keyline">Missile: <strong id="missileKeyView">F</strong></div>
         <div class="keyline">Shield: <strong id="shieldKeyView">G</strong></div>
       </section>
@@ -56,7 +58,7 @@
         <img src="public/assets/kenney_board-game-icons/PNG/Double (128px)/arrow_rotate.png" alt="Settings" />
       </button>
       <button id="fireMissileBtn" class="icon-btn missile">
-        <img src="public/assets/tank-pack/PNG/Default size/specialBarrel7_outline.png" alt="Missile" />
+        <img src="public/assets/custom-icons/missile.svg" alt="Missile" />
         <span id="missileCount" class="badge">0</span>
       </button>
       <button id="shieldBtn" class="icon-btn shield">
@@ -65,7 +67,7 @@
       </button>
     </footer>
 
-    <p class="hint">Move: WASD/Arrows | Shoot: Space | Pause: P | Restart: R</p>
+    <p id="hint" class="hint">Move: WASD/Arrows | Shoot: Space / Mouse Left | Missile: F | Shield: G | Pause: P | Restart: R | Upgrade: 1/2/3</p>
   </main>
 
   <div id="settingsModal" class="modal" aria-hidden="true">
@@ -109,6 +111,19 @@
     </div>
   </div>
 
+  <div id="upgradeModal" class="modal" aria-hidden="true">
+    <div class="card upgrade-card">
+      <h2>Choose Upgrade</h2>
+      <p>Wave cleared. Pick one boost for the next wave.</p>
+      <div id="upgradeChoices" class="upgrade-grid"></div>
+    </div>
+  </div>
+
+  <script src="src/js/config.js"></script>
+  <script src="src/js/ui.js"></script>
+  <script src="src/js/entities.js"></script>
+  <script src="src/js/render.js"></script>
+  <script src="src/js/input.js"></script>
   <script src="src/js/game.js"></script>
 </body>
 </html>
